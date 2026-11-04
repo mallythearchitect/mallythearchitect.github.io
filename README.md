@@ -25,6 +25,7 @@ Nothing goes live until a change is pushed, and a change is pushed only when I s
 | `tools/shots.py` | Retakes the screenshots, hiding private details first and refusing to save one that still shows any |
 | `tools/resume_pdf.py` | Rebuilds the resume PDF from the Word file |
 | `tools/make_images.py` | Redraws the phone icon and the link-preview card |
+| `tools/photos.py` | Gets a photo of me ready: upright, cropped, shrunk to WebP, with its location and camera data stripped. Saves to `assets/img/me/` |
 | `scripts/changelog.py` | Writes CHANGELOG.md and tags a release a day, the same as my other repos |
 
 ## Move it to malachicollins.org
@@ -63,6 +64,8 @@ Then open http://127.0.0.1:8791/portfolio/.
 - Company work from internships: words only, no screenshots.
 - Journal and Self content, and the personal areas of the research map (only work areas' session counts are shown).
 - The Trade Door Finder's company details: only counts by county and trade.
+- Photos with a house number, street sign, license plate or a customer's face in them. Every photo goes through
+  `tools/photos.py`, which drops the GPS spot and camera details and refuses to save one that still has any.
 
 The screenshots come from **copies** of the apps, never the live ones. Mally's shots hide the goals, the business
 numbers, Right now, the customers-per-town column and the stock photo before each picture is taken, and
@@ -93,6 +96,17 @@ cd <copy>/mindscape-app && MINDSCAPE_DEMO=1 MINDSCAPE_PORT=8780 .venv/bin/python
 ```bash
 python3 tools/shots.py --mhs-data <copy>/route-map/data
 ```
+
+### Add a photo of me
+
+The Home page shows `assets/img/me/portrait.webp` beside the C-6 card; until that file exists the frame hides itself.
+
+```bash
+python3 tools/photos.py portrait ~/Downloads/me.jpg
+```
+
+`--aspect 4:3` for a landscape shot, `--focus 0.5,0.3` to move the crop. Other photos (jobs, events) need a spot
+written into the page with their own caption.
 
 ### Rebuild the resume PDF
 

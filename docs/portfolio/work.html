@@ -62,6 +62,13 @@
         <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>Junk removal</span>
         <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>Estate cleanout</span>
       </div>
+      <div class="label-row">How a job runs</div>
+      <ol class="flow-steps job-flow">
+        <li class="step"><span class="ico"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file"/></svg></span><div class="n">1</div><strong>Quote</strong><span>Priced in the app before I go out</span></li>
+        <li class="step"><span class="ico"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-truck"/></svg></span><div class="n">2</div><strong>Pack the kit</strong><span>Each service lists what to bring</span></li>
+        <li class="step"><span class="ico"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-list"/></svg></span><div class="n">3</div><strong>Do the job</strong><span>Step by step, with a photo for each step</span></li>
+        <li class="step"><span class="ico"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg></span><div class="n">4</div><strong>Follow up</strong><span>Tracked in the app until it's closed out</span></li>
+      </ol>
       <div class="label-row">The app</div>
       <div class="tiles">
         <div class="stat"><b>17</b><span>services planned out, each with its kit and job steps</span></div>
@@ -134,6 +141,12 @@
         <article class="job">
           <div class="job-top"><h3>Leonardo DRS</h3><span class="when">Jun – Aug 2026</span></div>
           <div class="role">Program management intern · Danbury, CT</div>
+          <div class="pipe" role="img" aria-label="Five focus areas brought into one dashboard, plus two pricing tools.">
+            <div class="node"><span class="bits" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><small>5 focus areas</small></div>
+            <svg class="icon to" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg>
+            <div class="node hot"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-layout"/></svg><small>1 dashboard</small></div>
+            <div class="node"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chart"/></svg><small>+ 2 pricing tools</small></div>
+          </div>
           <ul>
             <li>Built a prototype dashboard bringing five focus areas into one view, plus top-level financial models that cut prep time</li>
             <li>Helped build two pricing-estimate tools</li>
@@ -144,6 +157,13 @@
         <article class="job">
           <div class="job-top"><h3>Trumpf</h3><span class="when">Jan – May 2026</span></div>
           <div class="role">Digital intern · Farmington, CT</div>
+          <div class="pipe" role="img" aria-label="Data from Excel, cloud systems and other software, into one data model, out to three Power BI reports.">
+            <div class="node"><span class="srcs" aria-hidden="true"><span>Excel</span><span>Cloud</span><span>Other</span></span><small>3 kinds of source</small></div>
+            <svg class="icon to" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg>
+            <div class="node hot"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-database"/></svg><small>1 data model</small></div>
+            <svg class="icon to" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg>
+            <div class="node"><span class="minibars" aria-hidden="true"><i style="--h:.5"></i><i style="--h:.8"></i><i style="--h:.65"></i></span><small>3 Power BI reports</small></div>
+          </div>
           <ul>
             <li>Built a data model behind about $300K in tracked funds</li>
             <li>Found and fixed inconsistent data moving between Excel, cloud systems and other software</li>
@@ -158,27 +178,58 @@
         <div class="kicker"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-trophy"/></svg>Hackathons and projects</div>
         <h2 id="comp-h">Competitions and team builds</h2>
       </div>
-      <div class="tiles">
-        <div class="tile">
-          <div class="ico"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bolt"/></svg></div>
-          <h3>YQuantum hackathon, Yale</h3>
-          <p>April 2026 · 24 hours, team of 4. We built an optimizer that keeps a simulated quantum bit stable while the hardware drifts.</p>
-        </div>
-        <div class="tile">
-          <div class="ico"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chart"/></svg></div>
-          <h3>Travelers case competition</h3>
-          <p>April 2026 · Team of 4. We analyzed about 80,000 policyholder records and presented our findings to upper management.</p>
-        </div>
-        <div class="tile">
-          <div class="ico"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-list"/></svg></div>
-          <h3>Photo metadata pipeline</h3>
-          <p>CCSU, spring 2026 · Team of 3. A Python pipeline that reads images and turns them into organized, checked photo records.</p>
-        </div>
-        <div class="tile">
-          <div class="ico"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-people"/></svg></div>
-          <h3>Unitree GO2 robot project</h3>
-          <p>CCSU, spring 2025 · Project manager and communications lead. Helped recruit and run a team of 10+ students across 5 majors.</p>
-        </div>
+      <div class="vtiles">
+        <article class="vtile">
+          <div class="viz" aria-hidden="true">
+            <svg viewBox="0 0 280 100" preserveAspectRatio="none" class="wave">
+              <line x1="0" y1="50" x2="280" y2="50" class="mid"/>
+              <path class="drift" d="M0 50 C 20 30, 35 28, 50 44 S 80 80, 100 66 S 130 18, 150 30 S 185 86, 205 70 S 240 22, 260 38 L 280 46"/>
+              <path class="held" d="M0 50 C 20 46, 35 47, 50 50 S 80 54, 100 52 S 130 47, 150 49 S 185 53, 205 51 S 240 48, 260 50 L 280 50"/>
+            </svg>
+            <div class="key"><span><i class="k-drift"></i>Hardware drifting</span><span><i class="k-held"></i>Bit held steady</span></div>
+          </div>
+          <div class="body">
+            <h3>YQuantum hackathon, Yale</h3>
+            <p><span class="when">April 2026 · 24 hours, team of 4.</span> We built an optimizer that keeps a simulated quantum bit stable while the hardware drifts.</p>
+          </div>
+        </article>
+        <article class="vtile">
+          <div class="viz" aria-hidden="true">
+            <div class="dots80"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="key"><span><i class="k-held"></i>Each square: about 1,000 policyholder records</span></div>
+          </div>
+          <div class="body">
+            <h3>Travelers case competition</h3>
+            <p><span class="when">April 2026 · Team of 4.</span> We analyzed about 80,000 policyholder records and presented our findings to upper management.</p>
+          </div>
+        </article>
+        <article class="vtile">
+          <div class="viz" aria-hidden="true">
+            <div class="pipe">
+              <div class="node"><svg class="icon"><use href="assets/icons.svg#i-camera"/></svg><small>Images</small></div>
+              <svg class="icon to"><use href="assets/icons.svg#i-arrow"/></svg>
+              <div class="node"><svg class="icon"><use href="assets/icons.svg#i-search"/></svg><small>Read</small></div>
+              <svg class="icon to"><use href="assets/icons.svg#i-arrow"/></svg>
+              <div class="node"><svg class="icon"><use href="assets/icons.svg#i-check"/></svg><small>Check</small></div>
+              <svg class="icon to"><use href="assets/icons.svg#i-arrow"/></svg>
+              <div class="node hot"><svg class="icon"><use href="assets/icons.svg#i-list"/></svg><small>Records</small></div>
+            </div>
+          </div>
+          <div class="body">
+            <h3>Photo metadata pipeline</h3>
+            <p><span class="when">CCSU, spring 2026 · Team of 3.</span> A Python pipeline that reads images and turns them into organized, checked photo records.</p>
+          </div>
+        </article>
+        <article class="vtile">
+          <div class="viz" aria-hidden="true">
+            <div class="crew"><b class="lead-dot">PM</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>+</span></div>
+            <div class="key"><span><i class="k-drift"></i>Me, project manager</span><span><i class="k-held"></i>10+ students, 5 majors</span></div>
+          </div>
+          <div class="body">
+            <h3>Unitree GO2 robot project</h3>
+            <p><span class="when">CCSU, spring 2025.</span> Project manager and communications lead. Helped recruit and run a team of 10+ students across 5 majors.</p>
+          </div>
+        </article>
       </div>
     </section>
 
