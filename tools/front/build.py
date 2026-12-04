@@ -327,6 +327,17 @@ JS = r"""
     });
   }
 
+  // Open to look around (FOCUS's decision 0042): the parts of my engines I moved to "Front page" in the viewer manager.
+  // Anyone can open them, read only, no sign-in. The hub says which; until I move one there, this stays hidden.
+  if (location.protocol === 'https:' && site.indexOf('.') > 0) {
+    fetch('https://hub.' + site + '/__door/public.json').then((r) => (r.ok ? r.json() : null)).then((f) => {
+      const box = $('.feed[data-open]');
+      if (!box || !f || !Array.isArray(f.parts)) return;
+      rows(box, 'Open to look around', f.parts.filter((x) => x && typeof x.label === 'string'), (x) => [x.label, x.about || '', x.url]);
+      box.hidden = !box.children.length;
+    }).catch(() => {});
+  }
+
   // newest first, or from the start
   const flip = $('#flip'), tl = $('.tl');
   if (flip) flip.addEventListener('click', () => {
@@ -402,6 +413,8 @@ def build(content, icons: dict, review: bool, portfolio: str, site: Path, inline
             f, alt = p["image"]
             right = f'<figure><img src="{img(f)}" alt="{E(alt)}" loading="lazy" width="1600" height="1000"><figcaption>Demo data: every name and number in this picture is made up.</figcaption></figure>'
         feed = f'<div class="feed" data-feed="{k}" hidden></div>' if k in ("sports", "career") else ""
+        if k == "focus":  # the parts he moved to Front page in the viewer manager (FOCUS's decision 0042); empty = hidden
+            feed = '<div class="feed" data-open hidden></div>'
         return (f'<section class="panel{"" if right else " solo"}" id="{k}" style="--c:var(--s-{k})"><div>{"".join(left)}</div>{right}{feed}</section>')
 
     def card(e: dict, n: int) -> str:

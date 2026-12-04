@@ -55,6 +55,9 @@ What people see at https://malachicollins.org/: what I want shown, not everythin
   and Career engines (feats and stats, clips, skill sets, projects): only what I switched on there and pressed Publish
   for. The page reads those two feeds when it opens; until one exists, or while the server isn't up, the look stays as
   it is. Everything from a feed is written as text, and a link is used only when it is an https address.
+- **Open to look around.** The FOCUS look also lists the parts of my engines I moved to **Front page** in my viewer
+  manager (FOCUS's decision 0042): anyone can open them, read only, without signing in. The page asks the hub which
+  parts those are; until I move one there, nothing shows.
 - **Sign in and Developer mode.** The page asks my private hub one thing: is this device signed in? Signed out, a small
   Sign in link shows in the footer; signed in, a Developer mode button shows in the top bar and opens the hub. The hub
   does the checking, not this page, and while the hub isn't up neither shows.
