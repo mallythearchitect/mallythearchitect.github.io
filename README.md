@@ -35,7 +35,7 @@ serves these same pages from this repo. That isn't live yet, and the addresses a
 | `docs/portfolio/assets/site.js` | Small touches of motion (fade-ins, count-ups, a pointer spotlight). Every page works without it |
 | `docs/portfolio/assets/icons.svg` | The line icons the pages use |
 | `docs/portfolio/assets/img/` | My headshot (`headshot.webp`, on Home), screenshots (`mhs-*` from Mally's, `focus-*` from the FOCUS demo), the phone icon and the link-preview card |
-| `docs/portfolio/assets/Malachi-Collins-Resume.pdf` | The resume as I exported it from my Word file (Nov 5, 2026), phone number included |
+| `docs/portfolio/assets/Malachi-Collins-Resume.pdf` | The resume as I exported it from my Word file (Dec 4, 2026: 2 pages, the new projects), with the phone number and Mally's billed total taken out |
 | `tools/shots.py` | Retakes the screenshots, hiding private details first and refusing to save one that still shows any |
 | `tools/resume_pdf.py` | Rebuilds the resume PDF from the Word file |
 | `tools/make_images.py` | Redraws the phone icon and the link-preview card |
