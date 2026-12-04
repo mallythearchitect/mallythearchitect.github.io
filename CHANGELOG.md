@@ -2,12 +2,14 @@
 
 Every saved change, newest first, in releases: one per day of work. Each release is a tag on GitHub (`vYYYY.MM.DD`, on the day's last change) and a GitHub release with the same list as its what-changed. A change that a later one took back out says so.
 
-Covers every saved change up to `0cc8138` (4 Dec 2026): 30 saved changes in 5 releases, from 1 Nov 2026 to 4 Dec 2026. Rebuilt with `python3 scripts/changelog.py --log-only`; once it is saved, `--tags-only`, `git push --follow-tags` and `--releases` tag the day and publish it, so the change that saves this file is tagged too.
+Covers every saved change up to `e7ea495` (4 Dec 2026): 32 saved changes in 5 releases, from 1 Nov 2026 to 4 Dec 2026. Rebuilt with `python3 scripts/changelog.py --log-only`; once it is saved, `--tags-only`, `git push --follow-tags` and `--releases` tag the day and publish it, so the change that saves this file is tagged too.
 
 ## v2026.12.04 · Friday 4 December 2026
 
-1 saved change
+3 saved changes
 
+- `e7ea495` The resume page and PDF match my new resume (Dec 4)
+- `cde6ca2` CHANGELOG.md: the day's changes
 - `0cc8138` The FOCUS look lists the parts I moved to Front page
 
 ## v2026.11.10 · Tuesday 10 November 2026
