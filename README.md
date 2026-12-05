@@ -59,8 +59,10 @@ What people see at https://malachicollins.org/: what I want shown, not everythin
   manager (FOCUS's decision 0042): anyone can open them, read only, without signing in. The page asks the hub which
   parts those are; until I move one there, nothing shows.
 - **Sign in and Developer mode.** The page asks my private hub one thing: is this device signed in? Signed out, a small
-  Sign in link shows in the footer; signed in, a Developer mode button shows in the top bar and opens the hub. The hub
-  does the checking, not this page, and while the hub isn't up neither shows.
+  Sign in link shows in the footer; signed in, a Developer mode button shows in the top bar. It opens a menu with one tap
+  to each place (since Dec 4, 2026, when I asked for it simpler): FOCUS, Career, Sports, Mally's, Thailand at home (a hub
+  tool), Who can get in (the viewer manager) and the hub. The hub does the checking at every one of them, not this
+  page, and while the hub isn't up neither shows.
 
 To change it: edit `tools/front/content.py`, then
 

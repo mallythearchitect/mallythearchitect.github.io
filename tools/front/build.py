@@ -70,9 +70,16 @@ ul,ol{padding:0;list-style:none}
 .top nav a{font-size:15px;font-weight:600;text-decoration:none;padding:8px 10px;border-radius:10px;color:var(--ink-2)}
 .top nav a:hover{background:var(--wash);color:var(--ink)}
 @media (max-width:720px){.top nav a.hide-s{display:none}}
-.top nav a.dev{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--page);font-weight:700;margin-left:6px}
-.top nav a.dev:hover{background:var(--ink);color:var(--page);opacity:.88}
-.top nav a.dev .icon{width:16px;height:16px}
+.devwrap{position:relative;display:inline-flex;margin-left:6px}
+.top nav .dev{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--page);font:inherit;font-size:15px;font-weight:700;padding:8px 10px;border:0;border-radius:10px;cursor:pointer;line-height:1.15;text-align:left}
+.top nav .dev:hover{opacity:.88}
+.top nav .dev .icon{width:16px;height:16px}
+.dev .caret{font-size:11px;transition:transform .15s}.dev[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.devmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:210px;display:grid;padding:6px;background:var(--surface);border:1px solid var(--ring);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.2);z-index:40}
+.devmenu[hidden]{display:none}
+.top nav .devmenu a{display:block;padding:11px 12px;border-radius:10px;font-size:16px;font-weight:600;color:var(--ink);text-decoration:none}
+.top nav .devmenu a:hover,.top nav .devmenu a:focus-visible{background:var(--wash)}
+.devmenu hr{border:0;border-top:1px solid var(--ring);margin:4px 8px}
 .review{background:var(--ink);color:var(--page);font-size:14px;font-weight:600;text-align:center;padding:8px 16px}
 
 .hero{padding:40px 0 22px;display:grid;gap:22px;align-items:center}
@@ -266,13 +273,19 @@ JS = r"""
   }
 
   // Developer mode. The private hub answers one question for this page: is this device signed in? Only then does the
-  // button show, and the hub checks again when it is opened. Nothing shows while the hub isn't up.
+  // button show; it opens a menu with one tap to each place (the engines, the hub's tools, who can get in, the hub),
+  // and the hub checks again at every one of them. Nothing shows while the hub isn't up.
   const site = location.hostname.replace(/^www\./, '');
   if (location.protocol === 'https:' && site.indexOf('.') > 0) {
     const hub = 'https://hub.' + site, here = encodeURIComponent(location.origin + '/');
     fetch(hub + '/__door/whoami', { credentials: 'include' }).then((r) => r.json()).then((s) => {
       if (s.signed_in) {
-        $('#dev').href = hub + '/'; $('#dev').hidden = false;
+        $$('#devmenu a').forEach((a) => { a.href = 'https://' + a.dataset.sub + '.' + site + a.dataset.path; });
+        const btn = $('#dev'), menu = $('#devmenu'), open = (on) => { menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
+        btn.addEventListener('click', (e) => { e.stopPropagation(); open(menu.hidden); });
+        document.addEventListener('click', (e) => { if (!menu.hidden && !e.target.closest('#devwrap')) open(false); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
+        $('#devwrap').hidden = false;
         $('#signout').href = hub + '/__door/logout?next=' + here; $('#signout').hidden = false;
       } else if (s.signed_in === false) {
         $('#signin').href = hub + '/__door/login?next=' + here; $('#signin').hidden = false;
@@ -494,7 +507,7 @@ def build(content, icons: dict, review: bool, portfolio: str, site: Path, inline
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="#main"><span class="mono">MC</span><span>Malachi Collins</span></a>
-<nav aria-label="Main">{"".join(f'<a class="hide-s" href="#{k}" data-lens-link="{k}">{E(lenses[k][0])}</a>' for k in lenses)}<a href="#timeline" data-lens-link="all">Timeline</a><a class="dev" id="dev" href="#" hidden>{icon("code")}Developer mode</a></nav>
+<nav aria-label="Main">{"".join(f'<a class="hide-s" href="#{k}" data-lens-link="{k}">{E(lenses[k][0])}</a>' for k in lenses)}<a href="#timeline" data-lens-link="all">Timeline</a><span class="devwrap" id="devwrap" hidden><button class="dev" id="dev" type="button" aria-expanded="false" aria-controls="devmenu">{icon("code")}Developer mode<span class="caret" aria-hidden="true">▾</span></button><span class="devmenu" id="devmenu" hidden><a data-sub="focus" data-path="/app/">FOCUS</a><a data-sub="career" data-path="/">Career</a><a data-sub="sports" data-path="/">Sports</a><a data-sub="mallys" data-path="/">Mally's</a><hr><a data-sub="hub" data-path="/tools/thailand-at-home.html">Thailand at home</a><hr><a data-sub="hub" data-path="/__door/manage">Who can get in</a><a data-sub="hub" data-path="/">The hub</a></span></span></nav>
 </div></header>
 {review_bar}
 <main id="main">
