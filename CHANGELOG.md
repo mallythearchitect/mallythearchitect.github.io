@@ -2,12 +2,14 @@
 
 Every saved change, newest first, in releases: one per day of work. Each release is a tag on GitHub (`vYYYY.MM.DD`, on the day's last change) and a GitHub release with the same list as its what-changed. A change that a later one took back out says so.
 
-Covers every saved change up to `b69532b` (4 Dec 2026): 34 saved changes in 5 releases, from 1 Nov 2026 to 4 Dec 2026. Rebuilt with `python3 scripts/changelog.py --log-only`; once it is saved, `--tags-only`, `git push --follow-tags` and `--releases` tag the day and publish it, so the change that saves this file is tagged too.
+Covers every saved change up to `684eb2c` (4 Dec 2026): 36 saved changes in 5 releases, from 1 Nov 2026 to 4 Dec 2026. Rebuilt with `python3 scripts/changelog.py --log-only`; once it is saved, `--tags-only`, `git push --follow-tags` and `--releases` tag the day and publish it, so the change that saves this file is tagged too.
 
 ## v2026.12.04 · Friday 4 December 2026
 
-5 saved changes
+7 saved changes
 
+- `684eb2c` Developer mode opens a menu: one tap to FOCUS, Career, Sports, Mally's, Thailand at home, Who can get in and the hub
+- `29fea67` CHANGELOG.md: the day's changes
 - `b69532b` Resume round 6 on the site: school email, DAX and a third Travelers line; my phone is back in the PDF
 - `bec3c38` CHANGELOG.md: the day's changes
 - `e7ea495` The resume page and PDF match my new resume (Dec 4)
