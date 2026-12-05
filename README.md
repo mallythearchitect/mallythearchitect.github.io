@@ -35,7 +35,7 @@ serves these same pages from this repo. That isn't live yet, and the addresses a
 | `docs/portfolio/assets/site.js` | Small touches of motion (fade-ins, count-ups, a pointer spotlight). Every page works without it |
 | `docs/portfolio/assets/icons.svg` | The line icons the pages use |
 | `docs/portfolio/assets/img/` | My headshot (`headshot.webp`, on Home), screenshots (`mhs-*` from Mally's, `focus-*` from the FOCUS demo), the phone icon and the link-preview card |
-| `docs/portfolio/assets/Malachi-Collins-Resume.pdf` | The resume as I exported it from my Word file (Dec 4, 2026: 2 pages, the new projects), with the phone number and Mally's billed total taken out |
+| `docs/portfolio/assets/Malachi-Collins-Resume.pdf` | The resume as I exported it from my Word file (Dec 4, 2026: 2 pages, the new projects), phone number included, Mally's billed total taken out |
 | `tools/shots.py` | Retakes the screenshots, hiding private details first and refusing to save one that still shows any |
 | `tools/resume_pdf.py` | Rebuilds the resume PDF from the Word file |
 | `tools/make_images.py` | Redraws the phone icon and the link-preview card |
@@ -109,9 +109,10 @@ ask the hub or read the feeds; it does that only at its real https address.
 
 ## What never goes on it
 
-- My home address, my personal money, and anything about customers (names, addresses, what each one paid). By choice,
-  since Nov 5, 2026: my phone number, and Mally's billed total ($3,345 over 24 jobs, Jul 9 to Sep 2, 2026, from the
-  app's visits log).
+- My home address, my personal money, and anything about customers (names, addresses, what each one paid). On it by my
+  choice since Nov 5, 2026: my phone number (pages and resume PDF), and Mally's billed total for Jul 9 to Sep 2, 2026
+  ($3,345 over 24 jobs, from the app's visits log) on the Work and Home pages. Kept off the resume page and its PDF:
+  Mally's newer billed total (my call, Dec 4, 2026).
 - Company work from internships: words and drawn mock-ups only, with made-up names and numbers and a label saying so.
   No screenshots, no real data.
 - Journal and Self content, and the personal areas of the research map (only work areas' session counts are shown).
