@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import { links } from '../data/site';
+---
+<Base title="Page not found">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Page not found</p>
+      <h1>That page isn't here.</h1>
+      <div class="buttons">
+        <Button href="/">Go home</Button>
+        <Button href={links.resume} variant="outline">Resume</Button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .eyebrow { margin: 0 0 16px; color: var(--gold); font-size: var(--eyebrow-size); font-weight: 600; letter-spacing: var(--eyebrow-track); text-transform: uppercase; }
+  h1 { margin: 0 0 36px; font-family: var(--font-display); font-weight: 400; font-size: var(--size-h2); line-height: 1.05; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

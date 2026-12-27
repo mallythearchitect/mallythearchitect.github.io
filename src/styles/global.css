@@ -1,0 +1,50 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading);
+}
+img { display: block; max-width: 100%; }
+a { color: var(--gold); }
+a:hover { color: var(--gold-hover); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.wrap { max-width: var(--page-max); margin: 0 auto; }
+.wrap-narrow { max-width: var(--page-narrow); margin: 0 auto; }
+.section { padding: var(--section-y) var(--gutter); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Scroll effects (from the design). Each element keeps its finished look by itself;
+   the animation only plays the entrance where the browser supports scroll-driven animation. */
+@keyframes rise { from { opacity: .08; transform: translateY(56px); } }
+@keyframes glow { from { opacity: .16; } }
+@keyframes drift { to { transform: translateY(-140px) scale(.9); opacity: .2; } }
+@keyframes grow { from { transform: scaleX(0); } }
+
+@supports (animation-timeline: view()) {
+  .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+  .glow { animation: glow linear both; animation-timeline: view(); animation-range: cover 25% cover 50%; }
+  .drift { animation: drift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  .bar { transform-origin: left; animation: grow linear both; animation-timeline: scroll(root); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .lift { transition: transform .25s, border-color .25s; }
+  .lift:hover { transform: translateY(-6px); border-color: var(--gold); }
+}
+
+/* Reduce Motion: every effect off. */
+@media (prefers-reduced-motion: reduce) {
+  .rise, .glow, .drift, .bar { animation: none; }
+}

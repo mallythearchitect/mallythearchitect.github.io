@@ -1,0 +1,23 @@
+---
+/** The mission: big serif lines that light up one by one as they scroll into view. */
+import { mission } from '../data/mission';
+const last = mission.lines.length - 1;
+---
+<section class="mission section">
+  <div class="wrap-narrow">
+    <p class="label">{mission.label}</p>
+    <p class="lines">
+      {mission.lines.map((line, i) => (
+        <span class:list={['glow', { gold: i === last }]}>{line}</span>
+      ))}
+    </p>
+  </div>
+</section>
+
+<style>
+  .mission { border-top: 1px solid var(--line-section); padding-top: var(--section-y-big); padding-bottom: var(--section-y-big); }
+  .label { margin: 0 0 28px; color: var(--gold); font-size: var(--eyebrow-size); font-weight: 600; letter-spacing: var(--eyebrow-track); text-transform: uppercase; }
+  .lines { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--size-mission); line-height: 1.15; }
+  .lines span { display: block; }
+  .gold { color: var(--gold); }
+</style>

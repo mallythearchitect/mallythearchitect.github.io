@@ -1,0 +1,29 @@
+---
+/**
+ * A photo frame. With a photo it shows the picture; without one it is not drawn at all,
+ * so no empty frame ever goes live.
+ */
+interface Props {
+  src: string | null;
+  alt: string;
+  ratio: string;          // e.g. '4 / 5' or '16 / 9'
+  radius?: string;
+  position?: string;      // object-position, e.g. 'center top'
+  eager?: boolean;
+  width?: number;
+  height?: number;
+  class?: string;
+}
+const { src, alt, ratio, radius = 'var(--radius-card)', position = 'center', eager = false, width, height, class: cls } = Astro.props;
+---
+{src && (
+  <figure class:list={['frame', cls]} style={`aspect-ratio: ${ratio}; border-radius: ${radius}`}>
+    <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width={width} height={height}
+      style={`object-position: ${position}`} />
+  </figure>
+)}
+
+<style>
+  .frame { margin: 0; overflow: hidden; background: var(--surface-photo); border: 1px solid var(--line-card); }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+</style>

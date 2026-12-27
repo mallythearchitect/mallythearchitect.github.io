@@ -1,0 +1,36 @@
+---
+/**
+ * A big card that is one link: a small label, a serif name, a line of text and a call to action.
+ * Used for the doors on the home page and the venture cards.
+ */
+interface Props {
+  href: string;
+  kicker: string;
+  name: string;
+  text: string;
+  cta?: string;
+  external?: boolean;
+}
+const { href, kicker, name, text, cta = 'Visit →', external = false } = Astro.props;
+const ext = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+<a class="door lift rise" href={href} {...ext}>
+  <span class="kicker">{kicker}</span>
+  <span class="name">{name}</span>
+  <span class="text">{text}</span>
+  <span class="cta">{cta}</span>
+</a>
+
+<style>
+  .door {
+    flex: 1 1 440px; min-width: 0; text-decoration: none; color: var(--paper);
+    background: var(--surface); border: 1px solid var(--line-card); border-radius: var(--radius-card);
+    padding: 36px; display: flex; flex-direction: column; gap: 14px; min-height: 280px;
+  }
+  .door:hover { color: var(--paper); }
+  .kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .name { font-family: var(--font-display); font-size: clamp(32px, 3.4vw, 44px); line-height: 1.05; }
+  .text { color: var(--text-dim); }
+  .cta { margin-top: auto; color: var(--gold); font-weight: 600; }
+  @media (max-width: 520px) { .door { padding: 28px; min-height: 220px; } }
+</style>

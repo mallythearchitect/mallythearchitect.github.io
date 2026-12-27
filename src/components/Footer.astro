@@ -1,0 +1,9 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">© {year} {site.name} · {site.place}</footer>
+
+<style>
+  .footer { padding: 32px var(--gutter); text-align: center; color: var(--text-muted); font-size: 14px; }
+</style>

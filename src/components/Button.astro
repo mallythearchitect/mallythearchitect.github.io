@@ -1,0 +1,32 @@
+---
+/**
+ * A pill button (a link styled as a button).
+ * variant: 'gold' (filled gold), 'outline' (thin border), 'dark' (filled black, for the gold band),
+ *          'outline-dark' (black border, for the gold band)
+ */
+interface Props {
+  href: string;
+  variant?: 'gold' | 'outline' | 'dark' | 'outline-dark';
+  external?: boolean;
+}
+const { href, variant = 'gold', external = false } = Astro.props;
+const ext = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+<a class:list={['btn', `btn-${variant}`]} href={href} {...ext}><slot /></a>
+
+<style>
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: var(--tap); box-sizing: border-box;
+    text-decoration: none; font-weight: 600; border-radius: var(--radius-pill);
+    padding: 14px 26px;
+  }
+  .btn-gold { background: var(--gold); color: var(--ink); }
+  .btn-gold:hover { background: var(--gold-hover); color: var(--ink); }
+  .btn-outline { color: var(--paper); font-weight: 500; padding: 13px 25px; border: 1px solid var(--line-button); }
+  .btn-outline:hover { color: var(--paper); border-color: var(--gold); }
+  .btn-dark { background: var(--ink); color: var(--paper); }
+  .btn-dark:hover { color: var(--gold-hover); }
+  .btn-outline-dark { color: var(--ink); padding: 13px 25px; border: 1.5px solid var(--ink); }
+  .btn-outline-dark:hover { color: var(--ink); background: rgba(11, 12, 15, 0.08); }
+</style>

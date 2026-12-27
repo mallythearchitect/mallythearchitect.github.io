@@ -1,0 +1,53 @@
+---
+/**
+ * The gold "Let's build what's next" band.
+ * full: the whole get involved page (three doors and every contact button).
+ * Without full: the short band at the bottom of the home page.
+ */
+import Button from './Button.astro';
+import { involved, doors } from '../data/involved';
+import { links, navCta } from '../data/site';
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+---
+<section class="band section" id="involved">
+  <div class="wrap">
+    {full ? <h1 class="heading rise">{involved.heading}</h1> : <h2 class="heading rise">{involved.heading}</h2>}
+    <p class="lead">{involved.lead}</p>
+    {full && (
+      <div class="doors">
+        {doors.map((d) => (
+          <div class="door rise">
+            <h2>{d.title}</h2>
+            <p>{d.text}</p>
+          </div>
+        ))}
+      </div>
+    )}
+    <div class="buttons">
+      {full ? (
+        <>
+          <Button href={links.email} variant="dark">Email me</Button>
+          <Button href={links.linkedin} variant="outline-dark" external>LinkedIn</Button>
+          <Button href={links.resume} variant="outline-dark">Resume</Button>
+        </>
+      ) : (
+        <>
+          <Button href={navCta.href} variant="dark">{navCta.label}</Button>
+          <Button href={links.email} variant="outline-dark">Email me</Button>
+        </>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .band { background: var(--gold); color: var(--band-text); }
+  .heading { margin: 0 0 16px; font-family: var(--font-display); font-weight: 400; font-size: var(--size-h2-band); line-height: 1; }
+  .lead { margin: 0 0 44px; font-size: 19px; max-width: 600px; color: var(--band-body); }
+  .doors { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 44px; }
+  .door { flex: 1 1 260px; border: 1px solid var(--band-line); border-radius: var(--radius-door); padding: 24px; }
+  .door h2 { margin: 0 0 8px; font-size: 20px; font-family: var(--font-body); }
+  .door p { margin: 0; color: var(--band-body); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

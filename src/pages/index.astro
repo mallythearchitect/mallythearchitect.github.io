@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
+import MissionLines from '../components/MissionLines.astro';
+import DoorCard from '../components/DoorCard.astro';
+import InvolvedBand from '../components/InvolvedBand.astro';
+import { links, navCta } from '../data/site';
+import { home, pageDoors } from '../data/home';
+---
+<Base>
+  <section class="hero wrap">
+    <div class="intro drift">
+      <p class="kicker">{home.kicker}</p>
+      <h1>Malachi<br />Collins</h1>
+      <p class="line">{home.line}</p>
+      <div class="buttons">
+        <Button href={navCta.href}>{navCta.label}</Button>
+        <Button href="/story/" variant="outline">See my story →</Button>
+      </div>
+      <p class="small"><a href={links.resume}>Resume</a> · <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a> · <a href={links.email}>Email</a></p>
+    </div>
+    <PhotoFrame class="portrait" src={home.portrait.src} alt={home.portrait.alt} ratio="4 / 5" eager width={800} height={1000} position="center top" />
+  </section>
+
+  <MissionLines />
+
+  <section class="doors section">
+    <div class="wrap grid">
+      {pageDoors.map((d) => <DoorCard href={d.href} kicker={d.kicker} name={d.name} text={d.text} cta="Open →" />)}
+    </div>
+  </section>
+
+  <InvolvedBand />
+</Base>
+
+<style>
+  .hero {
+    padding: clamp(56px, 9vw, 120px) var(--gutter) clamp(64px, 8vw, 110px);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 48px;
+  }
+  .intro { flex: 1 1 520px; min-width: 0; }
+  .kicker { margin: 0 0 20px; color: var(--gold); font-size: var(--eyebrow-size); font-weight: 600; letter-spacing: var(--eyebrow-track); text-transform: uppercase; }
+  h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--size-h1); line-height: 0.95; letter-spacing: -0.02em; }
+  .line { margin: 28px 0 0; max-width: 520px; font-size: clamp(19px, 2vw, 23px); color: var(--text-soft); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .small { margin: 28px 0 0; font-size: 15px; color: var(--text-muted); }
+  .hero :global(.portrait) { flex: 0 1 380px; }
+  .doors { border-top: 1px solid var(--line-section); }
+  .grid { display: flex; flex-wrap: wrap; gap: 20px; }
+</style>

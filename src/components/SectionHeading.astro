@@ -1,0 +1,29 @@
+---
+/**
+ * The small gold label and the big serif heading that open a section.
+ * tone: 'dark' for dark pages, 'light' for the cream story page.
+ */
+interface Props {
+  label: string;
+  heading: string;
+  tone?: 'dark' | 'light';
+  level?: 1 | 2;
+  maxWidth?: string;
+}
+const { label, heading, tone = 'dark', level = 2, maxWidth } = Astro.props;
+const Tag = level === 1 ? 'h1' : 'h2';
+---
+<p class:list={['eyebrow', tone]}>{label}</p>
+<Tag class="heading" style={maxWidth ? `max-width: ${maxWidth}` : undefined}>{heading}</Tag>
+
+<style>
+  .eyebrow {
+    margin: 0 0 16px; color: var(--gold); font-size: var(--eyebrow-size); font-weight: 600;
+    letter-spacing: var(--eyebrow-track); text-transform: uppercase;
+  }
+  .eyebrow.light { color: var(--gold-deep); }
+  .heading {
+    margin: 0; font-family: var(--font-display); font-weight: 400;
+    font-size: var(--size-h2); line-height: 1.05;
+  }
+</style>
