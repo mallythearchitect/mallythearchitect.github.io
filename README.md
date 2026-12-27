@@ -76,3 +76,18 @@ Home address, personal money, customer details, private company work. Photos onl
   - LEAD Voice photo.jpg" from Drive, cropped to 4:5. Story chapter 1 (prep school) and the SGA and LEAD photos left off
   until Malachi fills them in. SGA wins taken from his resume (round 7, Dec 14, 2026). AfterHours Academy links to
   its Instagram. Type check: 0 errors. Checked every page at 1280 px and 390 px wide against the design file.
+- **6:05 PM:** GitHub Pages source switched from a branch to GitHub Actions (done from Malachi's Mac). The custom domain
+  stayed `malachicollins.org`.
+- **6:07 PM:** `astro-site` fast-forwarded into `main` (8503c15). The workflow built and published it in about a minute.
+- **6:10 to 6:30 PM:** checked live: the home page loads over HTTPS with no warning, plain http forwards to https,
+  `/portfolio/` forwards to the home page, and `/portfolio/assets/Malachi-Collins-Resume.pdf` opens the resume PDF.
+
+## Hosting log
+
+Every time something goes up or comes down on malachicollins.org, it gets a row here. Same format as the
+thebiggercanvas.com and Technically Enabled logs.
+
+| Date | Address | What changed | How | How to undo |
+|---|---|---|---|---|
+| 2026-12-27, 3:45 PM | malachicollins.org | Backups saved. Nothing taken down. | Branches `backup/live-resume-page-2026-12-27` (6087bff, the live resume page) and `backup/old-site-main-2026-12-27` (f55fcaf, the older portfolio). | Nothing to undo. |
+| 2026-12-27, 6:07 PM | malachicollins.org | The plain resume page swapped for the new five-page site (Home, Story, Service, Ventures, Get involved). The resume link stays at `/portfolio/assets/Malachi-Collins-Resume.pdf`; old `/portfolio/` addresses forward to the new pages. | GitHub Pages source set to GitHub Actions (6:05 PM). `main` now holds the Astro site; `.github/workflows/deploy.yml` publishes every push. DNS unchanged. | Settings › Pages › Source: Deploy from a branch › `resume-page` / root › Save. |
