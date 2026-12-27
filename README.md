@@ -81,6 +81,7 @@ Home address, personal money, customer details, private company work. Photos onl
 - **6:07 PM:** `astro-site` fast-forwarded into `main` (8503c15). The workflow built and published it in about a minute.
 - **6:10 to 6:30 PM:** checked live: the home page loads over HTTPS with no warning, plain http forwards to https,
   `/portfolio/` forwards to the home page, and `/portfolio/assets/Malachi-Collins-Resume.pdf` opens the resume PDF.
+- **6:35 PM:** build log saved in Drive (Sort › Personal Trajectory). Phone screenshots (390 px wide) taken of every page.
 
 ## Hosting log
 
