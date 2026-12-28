@@ -18,6 +18,10 @@ is in job applications. The file lives at `public/portfolio/assets/Malachi-Colli
 points to it. Old portfolio addresses (`/portfolio/`, `/portfolio/work.html`, `/portfolio/projects.html`,
 `/portfolio/resume.html`) still open something useful.
 
+## Template
+
+This site is the template **Night & Gold**. A personal bio site: dark pages, gold accents, cream text, Fraunces and Inter. Its full description (look, colors, fonts, parts, motion, what to change to reuse it) is in the Template library: Bigger Canvas Drive › Sort › 6 · Runbooks › "Template library · websites and stores (Dec 27 2026).docx".
+
 ## How it's built
 
 - [Astro](https://astro.build) 7 with TypeScript. Plain static pages, no server.
