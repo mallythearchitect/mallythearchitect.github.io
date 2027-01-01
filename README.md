@@ -12,6 +12,7 @@ Built from the design approved on Dec 27, 2026. Each section of the design is it
 | Service | `/service/` | Student government, LEAD, CT Hacks |
 | Ventures | `/ventures/` | Technically Enabled and AfterHours Academy (they link out) |
 | Get involved | `/get-involved/` | The three doors and the contact buttons |
+| Security+ study path | `/security-plus/` | Unlisted (not in the menu, hidden from search engines). Malachi's 28-step SY0-701 study path with check-offs. A plain file: `public/security-plus/index.html` |
 
 **The resume link must never move:** `https://malachicollins.org/portfolio/assets/Malachi-Collins-Resume.pdf`
 is in job applications. The file lives at `public/portfolio/assets/Malachi-Collins-Resume.pdf`, and every Resume button
@@ -96,3 +97,4 @@ thebiggercanvas.com and Technically Enabled logs.
 |---|---|---|---|---|
 | 2026-12-27, 3:45 PM | malachicollins.org | Backups saved. Nothing taken down. | Branches `backup/live-resume-page-2026-12-27` (6087bff, the live resume page) and `backup/old-site-main-2026-12-27` (f55fcaf, the older portfolio). | Nothing to undo. |
 | 2026-12-27, 6:07 PM | malachicollins.org | The plain resume page swapped for the new five-page site (Home, Story, Service, Ventures, Get involved). The resume link stays at `/portfolio/assets/Malachi-Collins-Resume.pdf`; old `/portfolio/` addresses forward to the new pages. | GitHub Pages source set to GitHub Actions (6:05 PM). `main` now holds the Astro site; `.github/workflows/deploy.yml` publishes every push. DNS unchanged. | Settings › Pages › Source: Deploy from a branch › `resume-page` / root › Save. |
+- **Jan 1, 2027, 12:05 PM ET:** added the Security+ study path at `/security-plus/` at Malachi's ask. It's one self-contained HTML file in `public/security-plus/`, kept out of the menu and marked noindex. Check marks save in the visitor's own browser. The LEAD Ops Hub security file link was left off this public copy (site rule: no private company work).
